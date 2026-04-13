@@ -1,0 +1,20 @@
+#!/bin/bash
+
+# This script sets up the backend infrastructure for the project.
+storage_account_name="tfbackendstoragemgx"
+resource_group_name="mybackend-rg"
+location="eastus"
+type="StorageV2"
+sku="Standard_LRS"
+container_name="backend-container"
+
+# Create a resource group
+az group create --name $resource_group_name --location $location
+
+# Create a storage account
+az storage account create --name $storage_account_name --resource-group $resource_group_name --location $location --sku $sku --kind $type
+
+# Create a container in the storage account
+az storage container create --name backend-container --account-name $storage_account_name
+
+echo "Backend infrastructure setup complete."
